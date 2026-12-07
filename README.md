@@ -10,7 +10,7 @@ I took part in building the original project. This repository is a separate copy
 
 ### What I've changed or added
 
-- _Add your own changes here, for example: "Rewrote the setup guide", "Added X feature", "Fixed Y"._
+- _Updated the README accordingly for now_
 
 ---
 
