@@ -82,6 +82,52 @@ From the project root (the folder containing `docker-compose.yml`):
 docker compose up --build
 ```
 
+## Running without Docker (Grafana Dashboard won't be initialized)
+
+If you want to run the gateway directly from IntelliJ or the command line, you still need Redis running via Docker.
+
+**Start Redis**
+
+```bash
+docker compose up redis
+```
+
+Wait until you see `Ready to accept connections` in the terminal.
+
+**Start the backend**
+
+Open a new terminal in the project root:
+
+```bash
+cd backend-service
+./mvnw spring-boot:run
+```
+
+Wait until you see:
+
+```
+Tomcat started on port 8081
+```
+
+**Start the gateway**
+
+Open another new terminal:
+
+```bash
+cd api-gateway
+./mvnw spring-boot:run
+```
+
+Wait until you see:
+
+```
+Tomcat started on port 8080
+```
+
+**Check it works**
+
+Open http://localhost:8080/metrics in a browser. If it loads, the gateway is running.
+
 The first run takes a few minutes while the backend and gateways build. Leave this terminal open, because closing it stops the services.
 
 This starts:
@@ -91,7 +137,7 @@ This starts:
 | Gateway 1 | http://localhost:8080 |
 | Gateway 2 | http://localhost:8082 |
 | Backend | http://localhost:8081 |
-| Redis | localhost:6379 |
+| Redis | http://localhost:6379 |
 | Grafana | http://localhost:3000 |
 | Locust | http://localhost:8089 |
 
